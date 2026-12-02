@@ -7,6 +7,7 @@ import {
 } from '@mui/material';
 import { Download, Description, LibraryBooks, Article, Help, MenuBook, Close, QuestionAnswer, Visibility, Campaign } from '@mui/icons-material';
 import api from '../services/api';
+import AttachmentViewer from '../components/AttachmentViewer';
 
 interface Document {
   id: string;
@@ -317,11 +318,11 @@ const Documents: React.FC = () => {
                 </Typography>
               )}
               {selectedFaq.filePath && (
-                <Box sx={{ mt: selectedFaq.answer ? 2 : 0, textAlign: 'center' }}>
-                  <img 
-                    src={`${process.env.REACT_APP_API_BASE_URL || 'https://intradesk.cfmarc.in/api'}/documents/${selectedFaq.id}/view`} 
-                    alt="Attachment" 
-                    style={{ maxWidth: '100%', maxHeight: '400px', borderRadius: '8px' }} 
+                <Box sx={{ mt: selectedFaq.answer ? 2 : 0 }}>
+                  <AttachmentViewer
+                    documentId={selectedFaq.id}
+                    fileName={selectedFaq.fileName}
+                    alt="Attachment"
                   />
                 </Box>
               )}

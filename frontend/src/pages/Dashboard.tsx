@@ -4,9 +4,10 @@ import {
   Card, Typography, Box, Divider, Avatar, LinearProgress, Button, Dialog, DialogTitle, DialogContent, IconButton
 } from '@mui/material';
 import { 
-  Description, Business, FileCopy, Star, Campaign, Close as CloseIcon
+  Description, Business, FileCopy, Star, Close as CloseIcon
 } from '@mui/icons-material';
 import api from '../services/api';
+import AttachmentViewer from '../components/AttachmentViewer';
 
 const Dashboard: React.FC = () => {
 
@@ -251,11 +252,11 @@ const Dashboard: React.FC = () => {
             </Typography>
           )}
           {selectedAnnouncement?.filePath && (
-            <Box sx={{ mt: selectedAnnouncement?.answer ? 2 : 0, textAlign: 'center' }}>
-              <img 
-                src={`${process.env.REACT_APP_API_BASE_URL || 'https://intradesk.cfmarc.in/api'}/documents/${selectedAnnouncement.id}/view`} 
-                alt="Announcement attachment" 
-                style={{ maxWidth: '100%', maxHeight: '400px', borderRadius: '8px' }} 
+            <Box sx={{ mt: selectedAnnouncement?.answer ? 2 : 0 }}>
+              <AttachmentViewer
+                documentId={selectedAnnouncement.id}
+                fileName={selectedAnnouncement.fileName}
+                alt="Announcement attachment"
               />
             </Box>
           )}
