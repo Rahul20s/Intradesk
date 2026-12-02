@@ -13,6 +13,7 @@ import ExpandMore from '@mui/icons-material/ExpandMore';
 import { useMsal } from '@azure/msal-react';
 import api from '../services/api';
 import CampaignIcon from '@mui/icons-material/Campaign';
+import { isAdminUser } from '../utils/admin';
 
 const drawerWidth = 235;
 
@@ -52,10 +53,7 @@ const Layout: React.FC = () => {
   const { instance, accounts } = useMsal();
   
   const userName = accounts.length > 0 && accounts[0].name ? accounts[0].name.split(' ')[0] : 'Admin';
-  const isAdmin = () => accounts.length > 0 && 
-    (accounts[0].username.toLowerCase() === 'rahul.sharma@cfmarc.in' ||
-     accounts[0].username.toLowerCase() === 'akash.yadav@cfmarc.in' ||
-     accounts[0].username.toLowerCase() === 'binduprasad.j@cfmarc.in');
+  const isAdmin = isAdminUser(accounts);
 
   const handleDrawerToggle = () => setMobileOpen(!mobileOpen);
 
@@ -90,7 +88,7 @@ const Layout: React.FC = () => {
     { text: 'Guidelines', path: '/documents/guidelines' },
     { text: 'Announcements', path: '/documents/announcements' },
     { text: 'FAQs', path: '/documents/faqs' },
-    ...(isAdmin() ? [{ text: 'Admin Panel', path: '/admin' }] : []),
+    ...(isAdmin ? [{ text: 'Admin Panel', path: '/admin' }] : []),
   ];
 
   const drawer = (
